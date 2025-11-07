@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Store SVG icons as constants for easy injection into the HTML/JS
+        const PlaneIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-primary"><path d="M17.8 14c.4 2 1.4 3 2.5 3s2.1-1 2.5-3c.4-2-.7-4.5-2.5-5.5s-4.5.7-5.5 2.5c-2 4 1.5 5 2.5 5z"/><path d="M19 14h3"/><path d="M5.5 17c-2 0-3.5-1.5-3.5-3.5S3.5 10 5.5 10s3.5 1.5 3.5 3.5S7.5 17 5.5 17z"/><path d="M7 14H3"/></svg>`;
+        const CheckCircleIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-3 14 6-6M9 16l-3-3"/></svg>`;
+        const TrashIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`;
+        const ChevronDownIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="m6 9 6 6 6-6"/></svg>`;
+        const MAX_BUDGET = 1000000;
+    </script>
+</head>
+<body>
+
+    <div id="app-root" class="min-h-screen">
+        </div>
+
+    <div id="toast-container"></div>
+    
+    <div id="new-trip-dialog" class="dialog">
+        <div class="dialog-content">
+            <h3 class="card-title" style="margin-bottom: 1.5rem;">✈️ Start a New Trip</h3>
+            <form id="new-trip-form">
+                <div class="form-group">
+                    <label for="trip-name">Trip Name</label>
+                    <input type="text" id="trip-name" required placeholder="e.g., European Backpacking">
+                </div>
+                <div class="form-group">
+                    <label for="trip-budget">Budget (₹)</label>
+                    <input type="number" id="trip-budget" step="100" min="1" max="1000000" required placeholder="Max: 1,000,000">
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 2rem;">
+                    <button type="button" class="btn btn-outline" onclick="closeNewTripDialog()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Trip</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

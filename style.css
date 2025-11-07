@@ -1,0 +1,372 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root {
+    --primary: #007bff; /* Blue */
+    --primary-dark: #0056b3;
+    --primary-light: #e6f2ff;
+    --foreground: #1f2937; /* Dark Gray/Black */
+    --muted-foreground: #6b7280; /* Medium Gray */
+    --background: #f9fafb; /* Light Gray Background */
+    --card-background: #ffffff;
+    --border-color: #e5e7eb; /* Very light gray border */
+    --destructive: #ef4444; /* Red */
+    --destructive-light: #fee2e2;
+    --success: #10b981; /* Green */
+    --success-light: #d1fae5;
+
+    /* Shadows for depth */
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background);
+    color: var(--foreground);
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* --- Header --- */
+header {
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--card-background);
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-icon {
+    padding: 0.5rem;
+    background-color: var(--primary-light);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* --- Card Styling --- */
+.card {
+    background-color: var(--card-background);
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover.hover-lift {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-header {
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+
+.card:not(.no-border) .card-header {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.space-y-6 > * + * {
+    margin-top: 1.5rem;
+}
+
+/* --- Button Styling (With Hovers) --- */
+.btn {
+    padding: 0.65rem 1.25rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 123, 255, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    box-shadow: 0 6px 8px rgba(0, 123, 255, 0.4);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary);
+}
+
+/* Delete Button (Neutral Style) */
+.btn-delete-icon {
+    background-color: transparent;
+    color: var(--muted-foreground);
+    border: 1px solid var(--border-color);
+    padding: 0.4rem 0.6rem;
+    font-size: 0.875rem;
+    border-radius: 6px;
+}
+
+.btn-delete-icon:hover {
+    background-color: var(--destructive-light);
+    color: var(--destructive);
+    border-color: var(--destructive);
+}
+
+/* Complete Trip Button Hover */
+.btn-complete:hover {
+    background-color: var(--success-light);
+    border-color: var(--success);
+    color: var(--success);
+}
+
+/* --- Layout Grid --- */
+.grid-layout {
+    display: grid;
+    gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+    .main-active-layout {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+/* --- Budget Progress Styling --- */
+.budget-progress {
+    margin-top: 1rem;
+}
+
+.progress-bar-container {
+    height: 10px;
+    background-color: var(--border-color);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 0.75rem;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--success);
+    transition: width 0.4s ease-out, background-color 0.4s ease-out;
+}
+
+.warning-bar { background-color: #f59e0b !important; }
+.alert-bar { background-color: var(--destructive) !important; }
+
+.budget-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+    color: var(--muted-foreground);
+}
+
+.budget-spent, .budget-remaining {
+    color: var(--foreground);
+    font-weight: 600;
+}
+
+/* --- List Items (Expenses & Previous Trips) --- */
+.list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s;
+}
+
+.list-item:hover {
+    background-color: var(--background);
+}
+
+.list-item:last-child {
+    border-bottom: none;
+}
+
+.details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.name {
+    font-weight: 600;
+}
+
+.meta {
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+}
+
+/* --- Form Styling --- */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+input[type="text"], input[type="number"], select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+/* --- New Trip Prompt --- */
+.new-trip-prompt {
+    max-width: 500px;
+    margin: 4rem auto;
+    text-align: center;
+}
+
+.prompt-icon {
+    padding: 1rem;
+    background-color: var(--primary-light);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- Collapsible Content (For Previous Trips) --- */
+.collapsible-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+}
+
+.collapsible-content.open {
+    max-height: 1000px;
+    transition: max-height 0.6s ease-in-out;
+}
+
+/* --- Toast Notifications --- */
+#toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+.toast {
+    background-color: var(--card-background);
+    color: var(--foreground);
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow-lg);
+    margin-top: 10px;
+    max-width: 350px;
+    border-left: 5px solid var(--success);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast-destructive {
+    border-left-color: var(--destructive);
+}
+
+.toast-title {
+    font-weight: bold;
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+/* --- Modal Dialog --- */
+.dialog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+.dialog.open {
+    visibility: visible;
+    opacity: 1;
+}
+
+.dialog-content {
+    background-color: var(--card-background);
+    padding: 2rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+}
